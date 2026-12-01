@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Spanish Flashcards</title>
+    <meta
+      name="description"
+      content="Dominican Spanish flashcards for Theo. Flip a card, rate it, and come back when it's due. Works offline."
+    />
+    <meta name="theme-color" content="#1b3f46" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Español" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem("espanol.settings.v1") || "{}");
+        var theme = saved.theme;
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var resolved = theme === "light" || theme === "dark" ? theme : dark ? "dark" : "light";
+        document.documentElement.dataset.theme = resolved;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="wrap top-row">
+          <div class="brand">
+            <span class="mark" aria-hidden="true">Ñ</span>
+            <div>
+              <p class="eyebrow">Dominican Spanish</p>
+              <h1>Spanish Flashcards</h1>
+            </div>
+          </div>
+          <div class="top-actions">
+            <p class="due" id="due-count" aria-live="polite"><strong>…</strong><span>due today</span></p>
+            <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch color theme">
+              <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M14.4 2.4a8.8 8.8 0 1 0 7.2 12.8A8.2 8.2 0 0 1 14.4 2.4z" />
+              </svg>
+              <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" fill="currentColor" />
+                <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" />
+                </g>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <p class="offline" id="offline" hidden>Offline — studying with the cards saved on this phone.</p>
+
+      <div class="wrap controls">
+        <div class="segment" role="group" aria-label="Card direction">
+          <button type="button" id="dir-es" data-direction="es-en" aria-pressed="true">Español → English</button>
+          <button type="button" id="dir-en" data-direction="en-es" aria-pressed="false">English → Español</button>
+        </div>
+        <div class="tags" id="tags" role="group" aria-label="Topic"></div>
+      </div>
+
+      <main class="wrap" id="main">
+        <p class="loading">Loading cards…</p>
+      </main>
+
+      <nav class="tabs" aria-label="Sections">
+        <div class="wrap tab-row">
+          <button type="button" id="tab-study" data-view="study" aria-current="page">Study</button>
+          <button type="button" id="tab-list" data-view="words">All words</button>
+        </div>
+      </nav>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
